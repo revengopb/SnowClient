@@ -1,0 +1,8 @@
+node_modules/
+dist*/
+release*/
+github-release/
+userData/
+*.zip
+*.bak
+scripts/_*
