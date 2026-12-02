@@ -1,0 +1,50 @@
+{
+  "name": "snow-client",
+  "version": "1.0.5",
+  "description": "Next-generation Minecraft Client & Launcher",
+  "homepage": "https://github.com/revengopb/SnowClient",
+  "author": "Flash Client",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:css": "tailwindcss -i ./src/public/css/input.css -o ./src/public/css/style.css --minify",
+    "dev:css": "tailwindcss -i ./src/public/css/input.css -o ./src/public/css/style.css --watch",
+    "release": "node scripts/make-release.mjs",
+    "release:linux": "node scripts/make-linux-realse.mjs"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^3.4.19",
+    "tar-stream": "^3.2.2"
+  },
+  "build": {
+    "appId": "site.perigee.client",
+    "productName": "SnowClient",
+    "files": [
+      "src/**/*",
+      "build/**/*",
+      "lib/**/*",
+      "main.js",
+      "preload.js",
+      "!src/**/*.bak",
+      "!src/public/index.html",
+      "!**/*.zip"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "maintainer": "Flash Client"
+    }
+  },
+  "dependencies": {
+    "ejs": "^7.0.2"
+  }
+}
